@@ -1,0 +1,267 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>10 Logical Labada Per Day + Budget Era With Levothyroxine</title>
+    <script src="https://cdn.jsdelivr.net/npm/react@18.0.0/umd/react.development.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/react-dom@18.0.0/umd/react-dom.development.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@babel/standalone/babel.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"></link>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap');
+        body {
+            font-family: 'Roboto', sans-serif;
+        }
+        .ai-voice {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .ai-voice:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState } = React;
+
+        // Simulated AI Voice Function
+        const speakText = (text) => {
+            console.log(`AI Voice: ${text}`);
+            // In a real implementation, this would use Web Speech API or similar
+            alert(`AI Voice: ${text}`);
+        };
+
+        // Commandment Component
+        const Commandment = ({ number, text }) => (
+            <div 
+                className="ai-voice bg-white p-4 rounded-lg shadow-md mb-3 hover:bg-blue-50"
+                onClick={() => speakText(text)}
+            >
+                <h3 className="font-bold text-lg">Commandment {number}</h3>
+                <p>{text}</p>
+            </div>
+        );
+
+        // Calendar Day Component
+        const CalendarDay = ({ day, isLevothyroxineDay, onClick }) => (
+            <div 
+                className={`border border-gray-300 p-2 text-center cursor-pointer ${isLevothyroxineDay ? 'bg-red-100' : 'hover:bg-gray-200'}`}
+                onClick={onClick}
+            >
+                {day}
+            </div>
+        );
+
+        // Main App Component
+        const App = () => {
+            const [selectedDay, setSelectedDay] = useState(null);
+
+            // Commandments data
+            const commandments = [
+                "Thou shalt separate colors from whites to prevent dye transfer.",
+                "Thou shalt check pockets for forgotten items before washing.",
+                "Thou shalt use appropriate water temperature for different fabrics.",
+                "Thou shalt not overload the washing machine beyond its capacity.",
+                "Thou shalt sort by fabric type as well as color for best results.",
+                "Thou shalt pre-treat stains before washing for optimal cleaning.",
+                "Thou shalt use the correct amount of detergent as per manufacturer guidelines.",
+                "Thou shalt dry delicate items on low heat or air-dry to preserve fabric.",
+                "Thou shalt fold clothes promptly after drying to minimize wrinkles.",
+                "Thou shalt store clean clothes properly to maintain freshness."
+            ];
+
+            // Generate calendar days
+            const generateCalendarDays = () => {
+                const days = [];
+                for (let i = 1; i <= 31; i++) {
+                    days.push({
+                        day: i,
+                        isLevothyroxineDay: true
+                    });
+                }
+                return days;
+            };
+
+            const calendarDays = generateCalendarDays();
+
+            return (
+                <div className="container mx-auto px-4 py-8 max-w-6xl">
+                    <h1 className="text-3xl font-bold text-center mb-8">10 Logical Labada Per Day + Budget Era With Levothyroxine</h1>
+                    
+                    {/* Laundry Schedule Table */}
+                    <div className="mb-12">
+                        <h2 className="text-2xl font-semibold mb-4">Laundry Schedule (Wed-Sat)</h2>
+                        <table className="w-full border-collapse">
+                            <thead>
+                                <tr className="bg-gray-200">
+                                    <th className="border border-gray-300 p-2">Day</th>
+                                    <th className="border border-gray-300 p-2">Week 1 Actions</th>
+                                    <th className="border border-gray-300 p-2">Week 2 Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td className="border border-gray-300 p-2 font-medium">Wednesday</td>
+                                    <td className="border border-gray-300 p-2">
+                                        <p><i className="fas fa-lock mr-2"></i> Lock closet, place laundry basket outside</p>
+                                        <p><i className="fas fa-flag text-green-500 mr-2"></i> Green flags inside locked closet</p>
+                                    </td>
+                                    <td className="border border-gray-300 p-2">
+                                        <p><i className="fas fa-home mr-2"></i> Return to dorm with washed clothes</p>
+                                        <p><i className="fas fa-hanger mr-2"></i> Hang clothes on hangers with clips</p>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td className="border border-gray-300 p-2 font-medium">Thursday</td>
+                                    <td className="border border-gray-300 p-2">
+                                        <p><i className="fas fa-lock mr-2"></i> Closet remains locked</p>
+                                        <p><i className="fas fa-tshirt mr-2"></i> Dirty clothes accumulate in basket</p>
+                                    </td>
+                                    <td className="border border-gray-300 p-2">
+                                        <p><i className="fas fa-check-circle mr-2"></i> Complete hanging process</p>
+                                        <p><i className="fas fa-box mr-2"></i> Organize remaining items</p>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td className="border border-gray-300 p-2 font-medium">Friday</td>
+                                    <td className="border border-gray-300 p-2">
+                                        <p><i className="fas fa-lock mr-2"></i> Maintain locked status</p>
+                                        <p><i className="fas fa-trash-alt mr-2"></i> Dispose of any non-clothing items</p>
+                                    </td>
+                                    <td className="border border-gray-300 p-2">
+                                        <p><i className="fas fa-sort mr-2"></i> Sort clothes by type/usage</p>
+                                        <p><i className="fas fa-archive mr-2"></i> Store seasonal items</p>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td className="border border-gray-300 p-2 font-medium">Saturday</td>
+                                    <td className="border border-gray-300 p-2">
+                                        <p><i className="fas fa-basket mr-2"></i> Leave dirty clothes in basket</p>
+                                        <p><i className="fas fa-bed mr-2"></i> Include sheets, blankets, towels</p>
+                                        <p><i className="fas fa-exclamation-triangle text-red-500 mr-2"></i> Red flags indicate unlocked state</p>
+                                    </td>
+                                    <td className="border border-gray-300 p-2">
+                                        <p><i className="fas fa-plane mr-2"></i> Prepare for departure</p>
+                                        <p><i className="fas fa-suitcase mr-2"></i> Pack cleaned items for travel</p>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    {/* 10 Commandments Section */}
+                    <div className="mb-12">
+                        <h2 className="text-2xl font-semibold mb-4">10 Logical Labada Commandments</h2>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            {commandments.map((cmd, index) => (
+                                <Commandment key={index} number={index + 1} text={cmd} />
+                            ))}
+                        </div>
+                    </div>
+
+                    {/* Levothyroxine Calendar */}
+                    <div className="mb-12">
+                        <h2 className="text-2xl font-semibold mb-4">Levothyroxine Medication Schedule (1 Pill Daily)</h2>
+                        <div className="overflow-x-auto">
+                            <table className="w-full border-collapse">
+                                <thead>
+                                    <tr className="bg-gray-200">
+                                        <th className="border border-gray-300 p-2">Day</th>
+                                        <th className="border border-gray-300 p-2">Status</th>
+                                        <th className="border border-gray-300 p-2">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {calendarDays.map(day => (
+                                        <tr key={day.day}>
+                                            <td className="border border-gray-300 p-2">{day.day}</td>
+                                            <td className="border border-gray-300 p-2">
+                                                <span className="bg-red-100 text-red-800 px-2 py-1 rounded-full text-sm">
+                                                    Take Pill
+                                                </span>
+                                            </td>
+                                            <td className="border border-gray-300 p-2">
+                                                <button 
+                                                    className="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600"
+                                                    onClick={() => speakText(`Day ${day.day}: Remember to take your levothyroxine pill at 8 AM.`)}
+                                                >
+                                                    Click for Reminder
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    ))}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    {/* Summary Section */}
+                    <div className="mb-8">
+                        <h2 className="text-2xl font-semibold mb-4">Summary of Lessons Learned</h2>
+                        <div className="bg-white p-6 rounded-lg shadow-md">
+                            <p className="mb-4"><strong>From the 10 Commandments:</strong></p>
+                            <ul className="list-disc pl-6 mb-4">
+                                <li>Proper sorting prevents color bleeding and fabric damage</li>
+                                <li>Pre-treatment maximizes stain removal efficiency</li>
+                                <li>Correct detergent usage saves money and protects fabrics</li>
+                                <li>Avoiding overloading extends appliance lifespan</li>
+                                <li>Prompt folding reduces ironing needs</li>
+                            </ul>
+                            
+                            <p className="mb-4"><strong>From the Laundry Schedule:</strong></p>
+                            <ul className="list-disc pl-6 mb-4">
+                                <li>Locked closet system prevents unauthorized access</li>
+                                <li>Green flags ensure proper item identification</li>
+                                <li>Red flags warn of potential security breaches</li>
+                                <li>Weekly rotation maintains clothing hygiene</li>
+                                <li>Proper organization reduces stress and time waste</li>
+                            </ul>
+                            
+                            <p className="mb-4"><strong>From Levothyroxine Management:</strong></p>
+                            <ul className="list-disc pl-6">
+                                <li>Daily consistency ensures treatment effectiveness</li>
+                                <li>Morning dosage aligns with natural hormone cycles</li>
+                                <li>31-day commitment represents full treatment cycle</li>
+                                <li>Visual reminders improve adherence rates</li>
+                                <li>Integrated approach supports overall health management</li>
+                            </ul>
+                            
+                            <button 
+                                className="mt-4 bg-green-500 text-white px-6 py-2 rounded hover:bg-green-600"
+                                onClick={() => speakText("Summary complete. Remember: Proper laundry care combined with consistent medication creates a foundation for healthy living.")}
+                            >
+                                Play Full Summary
+                            </button>
+                        </div>
+                    </div>
+
+                    {/* Execution Section */}
+                    <div>
+                        <h2 className="text-2xl font-semibold mb-4">Execution Plan: Laundry + Levothyroxine</h2>
+                        <div className="bg-white p-6 rounded-lg shadow-md">
+                            <p className="mb-4">This integrated plan combines daily laundry routines with thyroid medication management over a 31-day period.</p>
+                            <p className="mb-4">Each day represents one "jowa" (couple) unit, with synchronized activities ensuring both cleanliness and health maintenance.</p>
+                            <p className="mb-4">The system promotes discipline, organization, and holistic self-care through structured daily actions.</p>
+                            
+                            <div className="flex justify-center mt-6">
+                                <button 
+                                    className="bg-purple-500 text-white px-8 py-3 rounded-lg hover:bg-purple-600 text-lg font-semibold"
+                                    onClick={() => speakText("Execution plan activated. Begin Day 1 laundry routine while taking morning levothyroxine. System ready for 31 days of coordinated care.")}
+                                >
+                                    Start 31-Day Program
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        ReactDOM.render(<App />, document.getElementById('root'));
+    </script>
+</body>
+</html>
